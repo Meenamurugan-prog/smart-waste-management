@@ -1,0 +1,29 @@
+import sqlite3
+
+def connect():
+    return sqlite3.connect("waste.db")
+
+def create_tables():
+    conn = connect()
+    cur = conn.cursor()
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS bins (
+            bin_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            location TEXT NOT NULL,
+            fill_level INTEGER DEFAULT 0
+        )
+    """)
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS collections (
+            collection_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            bin_id INTEGER,
+            collected_on TEXT,
+            FOREIGN KEY (bin_id) REFERENCES bins(bin_id)
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+if __name__ == "__main__":
+    create_tables()
+    print("Database ready")
