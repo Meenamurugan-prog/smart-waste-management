@@ -147,4 +147,5 @@ def main():
             print("Invalid option. Please try again.")
 
 
-main()
+if __name__ == "__main__":
+    main()

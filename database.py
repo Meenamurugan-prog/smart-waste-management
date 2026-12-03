@@ -1,7 +1,9 @@
 import sqlite3
 
+DB_NAME = "waste.db"
+
 def connect():
-    return sqlite3.connect("waste.db")
+    return sqlite3.connect(DB_NAME)
 
 def create_tables():
     conn = connect()
