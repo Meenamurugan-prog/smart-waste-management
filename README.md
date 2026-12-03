@@ -28,3 +28,15 @@ This project simulates sensor data. The fill level is entered manually, because 
 
 ## Author
 Meena
+## Version
+1.0.0
+
+## Requirements
+- Python 3.10 or newer
+- No extra packages (see requirements.txt)
+
+## Run the tests
+python -m unittest -v
+
+## Backup
+Copy waste.db to a safe place regularly.

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Alerts</h2>
+{% if bins %}
+<p class="full">These bins are almost full (80% or more):</p>
+<table>
+  <tr><th>Bin</th><th>Location</th><th>Fill level</th></tr>
+  {% for b in bins %}
+  <tr><td>{{ b[0] }}</td><td>{{ b[1] }}</td><td class="full">{{ b[2] }}%</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No bins need collection.</p>
+{% endif %}
+{% endblock %}

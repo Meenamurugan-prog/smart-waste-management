@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Report</h2>
+<ul>
+  <li>Total bins: {{ total_bins }}</li>
+  <li>Bins almost full (80% or more): {{ full_bins }}</li>
+  <li>Total collections done: {{ total_collections }}</li>
+</ul>
+<h3>Collections per bin</h3>
+<table>
+  <tr><th>Location</th><th>Times collected</th></tr>
+  {% for row in per_bin %}
+  <tr><td>{{ row[0] }}</td><td>{{ row[1] }}</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

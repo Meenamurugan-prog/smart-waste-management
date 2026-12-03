@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Waste Management</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; color: #1d2b24; }
+    nav a { margin-right: 16px; color: #1f6b4a; font-weight: 600; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #d5ddd8; }
+    .msg { padding: 8px 12px; border-radius: 6px; margin: 12px 0; }
+    .ok { background: #e3f4ea; color: #14532d; }
+    .error { background: #fde8e8; color: #7f1d1d; }
+    .full { color: #b42318; font-weight: 700; }
+    form.inline { display: inline; }
+    input { padding: 6px; margin-right: 6px; }
+    button { padding: 6px 12px; cursor: pointer; }
+    .row { margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <h1>Smart Waste Management</h1>
+  <nav>
+    <a href="{{ url_for('index') }}">Bins</a>
+    <a href="{{ url_for('alerts') }}">Alerts</a>
+    <a href="{{ url_for('report') }}">Report</a>
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="msg {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>

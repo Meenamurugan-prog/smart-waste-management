@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>All bins</h2>
+{% if bins %}
+<table>
+  <tr><th>ID</th><th>Location</th><th>Fill level</th><th></th></tr>
+  {% for b in bins %}
+  <tr>
+    <td>{{ b[0] }}</td>
+    <td>{{ b[1] }}</td>
+    <td class="{{ 'full' if b[2] >= 80 else '' }}">{{ b[2] }}%</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('collect_bin', bin_id=b[0]) }}">
+        <button type="submit">Collect</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No bins yet. Add your first bin below.</p>
+{% endif %}
+
+<div class="row">
+  <h3>Add a bin</h3>
+  <form method="post" action="{{ url_for('add_bin') }}">
+    <input name="location" placeholder="Bin location">
+    <button type="submit">Add bin</button>
+  </form>
+</div>
+
+<div class="row">
+  <h3>Update fill level</h3>
+  <form method="post" action="{{ url_for('update_fill_level') }}">
+    <input name="bin_id" placeholder="Bin ID" size="8">
+    <input name="level" placeholder="Fill level (0-100)" size="16">
+    <button type="submit">Update</button>
+  </form>
+</div>
+{% endblock %}

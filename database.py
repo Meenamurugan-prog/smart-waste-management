@@ -1,6 +1,9 @@
+import os
 import sqlite3
 
-DB_NAME = "waste.db"
+# Database file name. In production this is set with the DB_NAME environment
+# variable; on a local laptop it falls back to waste.db.
+DB_NAME = os.environ.get("DB_NAME", "waste.db")
 
 def connect():
     return sqlite3.connect(DB_NAME)
